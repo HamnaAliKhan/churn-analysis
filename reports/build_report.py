@@ -896,10 +896,12 @@ def make_art():
     img = img.filter(ImageFilter.GaussianBlur(110))
     img.save(ART / "cover.png")
     # page-number glow
-    g = PILImage.new("RGBA", (240, 240), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(g)
-    gd.ellipse((60, 60, 180, 180), fill=(40, 225, 235, 255))
-    g = g.filter(ImageFilter.GaussianBlur(22))
+    # colour is solid cyan everywhere; only the alpha is blurred, so the edge fades without a dark fringe
+    alpha = PILImage.new("L", (240, 240), 0)
+    ImageDraw.Draw(alpha).ellipse((60, 60, 180, 180), fill=255)
+    alpha = alpha.filter(ImageFilter.GaussianBlur(22))
+    g = PILImage.new("RGBA", (240, 240), (40, 225, 235, 255))
+    g.putalpha(alpha)
     g.save(ART / "glow.png")
 
 
