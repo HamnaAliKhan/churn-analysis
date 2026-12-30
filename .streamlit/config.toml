@@ -1,0 +1,23 @@
+# Dashboard theme: light main area, dark sidebar.
+# Streamlit reads this file when you run `streamlit run dashboard/app.py` from the project folder.
+
+[theme]
+base = "light"
+primaryColor = "#2a78d6"              # blue: buttons, slider, selected filters
+backgroundColor = "#ffffff"           # main page
+secondaryBackgroundColor = "#f3f6fb"  # cards, tables, inputs
+textColor = "#1a1a19"
+borderColor = "#d9dee6"
+showWidgetBorder = true
+baseRadius = "medium"
+# Fonts load from Google Fonts (needs internet); falls back to the system sans-serif when offline
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#13263f"           # dark navy sidebar
+secondaryBackgroundColor = "#1f3a5c"
+textColor = "#f0efec"
+primaryColor = "#7dd3c0"              # light mint: slider fill and selected filters
+borderColor = "#2e4d75"
