@@ -21,7 +21,7 @@ FIG = ROOT / "reports" / "figures"
 OUT = ROOT / "reports" / "Customer_Churn_Analysis_Report.pdf"
 
 AUTHOR = "Hamna Ali Khan"
-DATE = "29 December 2026"
+DATE = "30 December 2026"
 
 # ----------------------------------------------------------------------------- fonts & styles
 FONT_DIR = Path("C:/Windows/Fonts")
