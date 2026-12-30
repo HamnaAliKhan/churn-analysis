@@ -2,6 +2,8 @@
 
 Final Capstone for Data Analytics with Python, Saylani IT Academy. Author: Hamna Ali Khan.
 
+**Live dashboard:** https://telco-customer-churn-analysis-dashboard.streamlit.app/
+
 ## Dataset
 - **Name:** Telco Customer Churn (IBM sample data)
 - **Source:** Kaggle, https://www.kaggle.com/datasets/blastchar/telco-customer-churn
