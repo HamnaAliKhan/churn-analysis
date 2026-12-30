@@ -926,19 +926,19 @@ def draw_cover(c, doc):
     c.saveState()
     c.drawImage(str(ART / "cover.png"), 0, 0, PAGE_W, PAGE_H)
     x = 72
-    # logo (same image as the dashboard favicon), with rounded corners
+    # logo (same image as the dashboard favicon) above the title, with rounded corners
     logo, size = ROOT / "dashboard" / "assets" / "favicon.png", 54
     c.saveState()
     path = c.beginPath()
-    path.roundRect(x, 664, size, size, 9)
+    path.roundRect(x, 598, size, size, 9)
     c.clipPath(path, stroke=0, fill=0)
-    c.drawImage(str(logo), x, 664, size, size)
+    c.drawImage(str(logo), x, 598, size, size)
     c.restoreState()
     c.setFillColor(INK)
     c.setFont("Times-B", 19)
-    c.drawString(x, 640, "Saylani IT Academy")
+    c.drawString(x, 696, "Saylani IT Academy")
     c.setFont("Times", 12)
-    c.drawString(x, 623, "Data Analytics with Python")
+    c.drawString(x, 679, "Data Analytics with Python")
     small_caps(c, x, 540, "Customer Churn", 50)
     small_caps(c, x, 494, "Telecom Retention Analysis", 30)
     c.setFont("Times", 12.5)
