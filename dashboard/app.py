@@ -25,7 +25,8 @@ CONTRACTS = ["Month-to-month", "One year", "Two year"]
 TENURE_GROUPS = ["0-12", "13-24", "25-36", "37-48", "49-60", "61-72"]
 ADDONS = ["OnlineSecurity", "TechSupport", "OnlineBackup", "DeviceProtection", "StreamingTV", "StreamingMovies"]
 
-st.set_page_config(page_title="Customer Churn Dashboard", layout="wide")
+st.set_page_config(page_title="Customer Churn Dashboard", page_icon=str(ROOT / "dashboard" / "assets" / "favicon.png"),
+                   layout="wide")
 
 # Slider styling: thicker rounded track, white handle with a soft mint ring, pill-shaped value labels
 st.markdown("""
