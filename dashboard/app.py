@@ -25,7 +25,7 @@ CONTRACTS = ["Month-to-month", "One year", "Two year"]
 TENURE_GROUPS = ["0-12", "13-24", "25-36", "37-48", "49-60", "61-72"]
 ADDONS = ["OnlineSecurity", "TechSupport", "OnlineBackup", "DeviceProtection", "StreamingTV", "StreamingMovies"]
 
-st.set_page_config(page_title="Customer Churn Dashboard", page_icon="📉", layout="wide")
+st.set_page_config(page_title="Customer Churn Dashboard", layout="wide")
 
 # Slider styling: thicker rounded track, white handle with a soft mint ring, pill-shaped value labels
 st.markdown("""
@@ -142,7 +142,7 @@ def reset_filters():
         st.session_state.pop(k, None)
 
 
-st.sidebar.button("↺ Reset all filters", on_click=reset_filters)
+st.sidebar.button("Reset all filters", on_click=reset_filters)
 
 df = df_all[
     df_all["Contract"].isin(contracts)
@@ -158,7 +158,7 @@ st.sidebar.caption("Data: IBM Telco Customer Churn sample dataset (Kaggle), 7,04
                    "one snapshot. Fictional company.")
 
 # ----------------------------------------------------------------------------- header
-st.title("📉 Customer Churn Dashboard")
+st.title("Customer Churn Dashboard")
 st.markdown(
     "A telecom company is losing about **one in four customers**. This dashboard shows **who is leaving, "
     "what they have in common, and which current customers to contact first**. Use the filters on the left "
@@ -190,7 +190,7 @@ k5.metric("High-risk current customers", f"{len(high_risk):,}",
 
 # ----------------------------------------------------------------------------- tabs
 tab_overview, tab_drivers, tab_risk, tab_predict, tab_findings = st.tabs(
-    ["📊 Overview", "🔍 Churn drivers", "🚨 At-risk customers", "🧮 Predict a customer", "💡 Key findings"])
+    ["Overview", "Churn drivers", "At-risk customers", "Predict a customer", "Key findings"])
 
 # --- Overview -----------------------------------------------------------------
 with tab_overview:
@@ -320,7 +320,7 @@ with tab_risk:
                 "tenure": st.column_config.NumberColumn("Tenure (months)"),
                 "RiskTier": "Risk tier",
             })
-        st.download_button("⬇️ Download this contact list (CSV)", table.to_csv(index=False).encode(),
+        st.download_button("Download this contact list (CSV)", table.to_csv(index=False).encode(),
                            file_name="at_risk_customers.csv", mime="text/csv")
 
 # --- Predict ------------------------------------------------------------------
@@ -415,7 +415,7 @@ with tab_findings:
 2. **Run a first-90-days onboarding programme:** welcome call, first-bill review and a check-in at month 2–3.
 3. **Bundle online security and tech support into fibre plans,** or offer them free for the first months.
 4. **Promote automatic payment** with a small discount for switching from electronic check.
-5. **Use the at-risk list** (🚨 tab) every month to contact high-risk customers first.
+5. **Use the at-risk list** (At-risk customers tab) every month to contact high-risk customers first.
 
 **Limitations:** the data is one snapshot of a fictional company. It shows what is *linked* to churn, not what
 *causes* it, and it has no data on complaints, network quality or competitor offers.
