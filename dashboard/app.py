@@ -57,6 +57,41 @@ st.markdown("""
 [data-testid="stSliderTickBar"] {
     opacity: 0.75;
 }
+
+/* Main area: soft mesh of mint, sky blue, lavender and peach instead of plain white */
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(at 0% 0%,    #d6f3ec 0px, transparent 55%),
+        radial-gradient(at 100% 0%,  #dce8fb 0px, transparent 55%),
+        radial-gradient(at 100% 100%, #fde6d8 0px, transparent 55%),
+        radial-gradient(at 0% 100%,  #ebe3fb 0px, transparent 55%),
+        #f7f9fc;
+    background-attachment: fixed;
+}
+[data-testid="stHeader"] {
+    background: transparent;
+}
+/* Charts and tables sit on white cards so they stay easy to read */
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 2px 12px rgba(19, 38, 63, 0.07);
+}
+/* KPI tiles and the prediction form as frosted cards */
+[data-testid="stForm"] {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 14px;
+}
+[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-shadow: 0 1px 8px rgba(19, 38, 63, 0.05);
+}
+[data-testid="stMetricValue"] {
+    font-size: 1.9rem;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -90,7 +125,8 @@ def rate_table(data: pd.DataFrame, col: str) -> pd.DataFrame:
 def style(fig, height=360):
     fig.update_layout(template="simple_white", height=height, margin=dict(l=10, r=10, t=50, b=10),
                       font=dict(size=13, family="Inter, sans-serif"),
-                      title_font=dict(size=15, family="Poppins, Inter, sans-serif"))
+                      title_font=dict(size=15, family="Poppins, Inter, sans-serif"),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     fig.update_xaxes(gridcolor="#ecebe8")
     fig.update_yaxes(gridcolor="#ecebe8")
     return fig
